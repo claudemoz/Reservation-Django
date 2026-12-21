@@ -23,9 +23,20 @@ et les migrations de l'application seraient ignorés eux aussi.
 
 ## Question 3
 
+Le code appelant ne peut pas ignorer l'erreur par accident. Avec `None`, un oubli de
+vérification provoque plus loin une erreur peu claire (`'NoneType' object has no
+attribute 'nom'`). Avec `MaterielIntrouvable`, l'erreur apparaît là où elle se produit,
+avec la référence en cause. L'appelant utilise le résultat directement, car c'est
+toujours un `Materiel`, et choisit où traiter l'exception : une vue peut par exemple
+la transformer en page 404.
 
 ## Question 4
 
+Les paramètres placés après l'étoile doivent être passés par leur nom :
+`filtrer(texte="micro", categorie="salles")`. L'appel `filtrer("micro", "salles")` lève
+une `TypeError`. Comme les deux critères sont des chaînes, on pourrait sinon les
+inverser sans que Python le signale. L'appel est aussi plus lisible, et on peut ajouter
+ou réordonner des critères sans casser le code existant.
 
 ## Question 5
 

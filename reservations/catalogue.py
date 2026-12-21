@@ -1,5 +1,6 @@
 """Catalogue du matériel, en mémoire. Une base de données le remplacera au TP 2."""
 
+from collections import Counter
 from dataclasses import dataclass
 
 
@@ -29,7 +30,10 @@ MATERIELS = [
 
 def chercher(reference: str) -> Materiel:
     """Le matériel qui porte cette référence, ou MaterielIntrouvable."""
-    raise NotImplementedError
+    for materiel in MATERIELS:
+        if materiel.reference == reference:
+            return materiel
+    raise MaterielIntrouvable(reference)
 
 
 def filtrer(*, texte: str = "", categorie: str = "") -> list[Materiel]:
@@ -38,9 +42,16 @@ def filtrer(*, texte: str = "", categorie: str = "") -> list[Materiel]:
     Le texte est cherché dans le nom et dans la référence, sans tenir compte des
     majuscules ni des espaces autour. Un critère vide est ignoré.
     """
-    raise NotImplementedError
+    texte = texte.strip().casefold()
+    return [
+        materiel
+        for materiel in MATERIELS
+        if (texte in materiel.nom.casefold() or texte in materiel.reference.casefold())
+        and (not categorie or materiel.categorie == categorie)
+    ]
 
 
 def compter_par_categorie() -> dict[str, int]:
     """Nombre de matériels de chaque catégorie, par ordre alphabétique."""
-    raise NotImplementedError
+    nombres = Counter(materiel.categorie for materiel in MATERIELS)
+    return dict(sorted(nombres.items()))
