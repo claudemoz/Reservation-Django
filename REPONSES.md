@@ -55,8 +55,26 @@ en fait une page 404, une API peut renvoyer une erreur en JSON.
 
 ## Question 8
 
+`/materiels/ord-0001/` : c'est le routeur de Django. La référence ne respecte pas
+l'expression du convertisseur, aucune route ne correspond et aucune vue n'est appelée.
+
+`/materiels/ZZZ-9999/` : c'est notre vue `fiche`. La référence est bien formée, la route
+correspond, la vue est appelée, `chercher` lève `MaterielIntrouvable` et la vue la
+transforme en `Http404`.
 
 ## Question 9
 
+Django essaie les routes dans l'ordre et s'arrête à la première qui correspond.
+`<slug:page>/` accepte n'importe quelle adresse d'un seul segment (lettres, chiffres,
+tirets). Placée en premier, elle intercepte donc `/etat/` et `/admin/`, dont les vues ne
+sont plus jamais appelées. `/` et `/materiels/ORD-0001/` ne sont pas touchées, car un
+slug n'est jamais vide et ne contient pas de `/`. Il faut placer cette route en dernier,
+après les routes plus précises.
 
 ## Question 10
+
+Le client de l'API est un programme, pas une personne : il attend du JSON. Une page HTML
+ferait échouer son décodage, et il ne pourrait pas lire la cause de l'erreur. Avec le
+statut 404 et `{"erreur": "Matériel inconnu"}`, il détecte l'erreur grâce au statut et
+peut afficher le message. La page 404 du site, avec son lien de retour au catalogue,
+n'a d'intérêt que dans un navigateur.
