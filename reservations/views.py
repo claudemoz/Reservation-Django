@@ -7,6 +7,7 @@ from .catalogue import (
     compter_par_categorie,
     filtrer,
 )
+from .decorateurs import chronometrer
 
 
 def etat(request):
@@ -14,6 +15,7 @@ def etat(request):
     return HttpResponse("OK", content_type="text/plain")
 
 
+@chronometrer
 def catalogue(request):
     """Tout le catalogue, ou le résultat de la recherche ?q=..."""
     q = request.GET.get("q", "")
@@ -46,3 +48,8 @@ def fiche(request, reference):
     except MaterielIntrouvable as erreur:
         raise Http404(f"Matériel inconnu : {reference}") from erreur
     return render(request, "reservations/materiel.html", {"materiel": trouve})
+
+
+def page_introuvable(request, exception):
+    """La page 404 du site, branchée par handler404 dans config/urls.py."""
+    return render(request, "reservations/404.html", status=404)

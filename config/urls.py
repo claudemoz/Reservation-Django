@@ -28,3 +28,5 @@ urlpatterns = [
     path('api/', include('reservations.urls_api')),
     path('', include('reservations.urls')),
 ]
+
+handler404 = 'reservations.views.page_introuvable'
